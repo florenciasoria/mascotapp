@@ -3,13 +3,14 @@ import PageHeader from '@/components/ui/PageHeader'
 import Card from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
 import ButtonLink from '@/components/ui/ButtonLink'
+import Select from '@/components/ui/Select'
 import StatusBadge from '@/components/ui/StatusBadge'
 import ResultDialog from '@/components/ui/ResultDialog'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import PetCard from '@/components/pets/PetCard'
 import { useAuth } from '@/hooks/useAuth'
 import { getShelterPets, setPetStatus } from '@/services/petService'
-import { getPetStatusLabel, PET_STATUS } from '@/utils/petOptions'
+import { getPetStatusLabel, PET_STATUS, PET_STATUS_OPTIONS } from '@/utils/petOptions'
 import styles from './ShelterPetsPage.module.css'
 
 const STATUS_TONES = {
@@ -27,6 +28,7 @@ function ShelterPetsPage() {
   const [updatingId, setUpdatingId] = useState(null)
   const [errorMessage, setErrorMessage] = useState('')
   const [petToDeactivate, setPetToDeactivate] = useState(null)
+  const [statusFilter, setStatusFilter] = useState('')
 
   useEffect(() => {
     let isActive = true // evita actualizar el estado si la pantalla ya se cerró
@@ -69,6 +71,14 @@ function ShelterPetsPage() {
     setPetToDeactivate(null)
   }
 
+  // Filtradas por estado y con las adoptadas al final (el resto mantiene su orden)
+  const visiblePets = pets
+    .filter((pet) => !statusFilter || pet.status === statusFilter)
+    .sort(
+      (a, b) =>
+        Number(a.status === PET_STATUS.ADOPTED) - Number(b.status === PET_STATUS.ADOPTED),
+    )
+
   return (
     <>
       <PageHeader title="Mis mascotas" subtitle="Gestioná las mascotas de tu refugio." />
@@ -96,8 +106,22 @@ function ShelterPetsPage() {
 
         {!isLoading && !loadError && pets.length === 0 && <p>Todavía no registraste mascotas.</p>}
 
+        {pets.length > 0 && (
+          <div className={styles.filter}>
+            <Select
+              label="Estado"
+              name="status"
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+              options={PET_STATUS_OPTIONS}
+            />
+          </div>
+        )}
+
+        {pets.length > 0 && visiblePets.length === 0 && <p>No hay mascotas con ese estado.</p>}
+
         <ul className={styles.grid}>
-          {pets.map((pet) => {
+          {visiblePets.map((pet) => {
             const isAvailable = pet.status === PET_STATUS.AVAILABLE
             const toggleLabel = isAvailable ? 'Desactivar' : 'Activar'
 

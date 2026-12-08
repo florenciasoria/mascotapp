@@ -8,13 +8,14 @@ const POSITIONS = [1, 2, 3, 4, 5]
  * @param {object} props
  * @param {number} props.value - Puntaje de 1 a 5.
  * @param {boolean} [props.showValue] - Muestra también el número (por ejemplo, "4,3").
+ * @param {boolean} [props.small] - Estrellas más chicas (para tarjetas).
  */
-function StarDisplay({ value, showValue = false }) {
+function StarDisplay({ value, showValue = false, small = false }) {
   const rounded = Math.round(value * 2) / 2
   const text = value.toFixed(1).replace('.', ',')
 
   return (
-    <span className={styles.display}>
+    <span className={`${styles.display} ${small ? styles.displaySmall : ''}`}>
       <span aria-hidden="true" className={styles.displayStars}>
         {POSITIONS.map((position) => {
           // Relleno de la estrella: 0, 0.5 o 1

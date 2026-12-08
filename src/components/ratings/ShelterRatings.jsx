@@ -38,15 +38,17 @@ function ShelterRatings({ shelterId, compact = false }) {
 
   if (!summary) return null
 
+  // Estrellas, promedio y cantidad en una sola línea: ★★★★☆ 4,3 (3 calificaciones)
+  const average = (summary.shelterAverage + summary.processAverage) / 2
+  const totalText = summary.total === 1 ? '1 calificación' : `${summary.total} calificaciones`
+
   if (compact) {
     return summary.total === 0 ? (
       <p className={styles.compactEmpty}>Sin calificaciones todavía</p>
     ) : (
-      <p className={styles.summary}>
-        <StarDisplay value={(summary.shelterAverage + summary.processAverage) / 2} showValue />
-        <span className={styles.count}>
-          · {summary.total === 1 ? '1 calificación' : `${summary.total} calificaciones`}
-        </span>
+      <p className={`${styles.summary} ${styles.compactSummary}`}>
+        <StarDisplay value={average} showValue small />
+        <span className={styles.count}>({totalText})</span>
       </p>
     )
   }
@@ -62,10 +64,8 @@ function ShelterRatings({ shelterId, compact = false }) {
       ) : (
         <>
           <p className={styles.summary}>
-            <StarDisplay value={(summary.shelterAverage + summary.processAverage) / 2} showValue />
-            <span className={styles.count}>
-              · {summary.total === 1 ? '1 calificación' : `${summary.total} calificaciones`}
-            </span>
+            <StarDisplay value={average} showValue />
+            <span className={styles.count}>({totalText})</span>
           </p>
 
           {opinions.length > 0 && (

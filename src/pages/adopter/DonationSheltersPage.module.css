@@ -6,7 +6,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  /* 18rem, como las demás grillas: la calificación entra en una línea */
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
   gap: var(--space-6);
   margin: 0;
   padding: 0;
