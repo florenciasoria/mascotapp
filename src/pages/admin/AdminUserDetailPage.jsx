@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import PageHeader from '@/components/ui/PageHeader'
 import Card from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
@@ -69,6 +69,7 @@ const ACTIONS_BY_STATUS = {
 function AdminUserDetailPage() {
   const { userId } = useParams()
   const { user } = useAuth()
+  const navigate = useNavigate()
   const [account, setAccount] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
@@ -108,6 +109,15 @@ function AdminUserDetailPage() {
     } finally {
       setIsSaving(false)
       setActionToConfirm(null)
+    }
+  }
+
+  // Si la acción salió bien, al cerrar el mensaje vuelve al listado; si falló, se queda
+  function handleDialogClose() {
+    if (dialog?.type === 'success') {
+      navigate('/admin/usuarios')
+    } else {
+      setDialog(null)
     }
   }
 
@@ -251,7 +261,7 @@ function AdminUserDetailPage() {
 
       <ResultDialog
         isOpen={dialog !== null}
-        onClose={() => setDialog(null)}
+        onClose={handleDialogClose}
         type={dialog?.type}
         title={dialog?.title ?? ''}
         message={dialog?.message}

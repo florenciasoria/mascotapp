@@ -21,6 +21,12 @@
   color: var(--color-text-muted);
 }
 
+/* Mismo ancho que el filtro de Solicitudes */
+.filter {
+  max-width: 16rem;
+  margin-bottom: var(--space-6);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));

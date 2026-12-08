@@ -65,6 +65,11 @@
   font-size: 1.25rem;
 }
 
+.displaySmall {
+  gap: var(--space-1);
+  font-size: var(--font-size-base);
+}
+
 .displayStars {
   display: inline-flex;
 }

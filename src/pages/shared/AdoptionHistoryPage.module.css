@@ -1,6 +1,7 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  /* min(): en pantallas muy angostas la tarjeta usa el ancho disponible y no se sale */
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
   gap: var(--space-6);
   margin: 0;
   padding: 0;
@@ -27,6 +28,8 @@
 
 .scoreRow {
   display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-2);
   justify-content: space-between;
   align-items: center;
   margin: 0;

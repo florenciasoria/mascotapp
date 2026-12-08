@@ -30,6 +30,14 @@ export const PET_STATUS_LABELS = {
   [PET_STATUS.ADOPTED]: 'Adoptada',
 }
 
+// Opciones del filtro por estado en "Mis mascotas" del refugio
+export const PET_STATUS_OPTIONS = [
+  { value: '', label: 'Todas' },
+  { value: PET_STATUS.AVAILABLE, label: 'Disponibles' },
+  { value: PET_STATUS.UNAVAILABLE, label: 'No disponibles' },
+  { value: PET_STATUS.ADOPTED, label: 'Adoptadas' },
+]
+
 /**
  * "adoptado" o "adoptada" según el sexo de la mascota.
  * Las solicitudes anteriores a este cambio no guardan el sexo: usan "adoptada".

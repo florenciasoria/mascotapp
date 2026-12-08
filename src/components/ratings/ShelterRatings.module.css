@@ -17,6 +17,17 @@
   margin: 0;
 }
 
+/* En las tarjetas: todo en una línea, sin saltos */
+.compactSummary {
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+.compactSummary .count {
+  font-size: var(--font-size-sm);
+}
+
 .count,
 .empty,
 .author {
